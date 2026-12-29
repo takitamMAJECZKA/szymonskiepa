@@ -35,23 +35,48 @@ export function GymGallery() {
       >
         {slides.map(({ src, alt }) => (
           <figure key={src}>
-            <Image fill src={src} alt={alt} sizes="(max-width:760px) 88vw, 50vw" />
+            <Image
+              fill
+              src={src}
+              alt={alt}
+              sizes="(max-width:760px) 88vw, 50vw"
+            />
           </figure>
         ))}
       </div>
       <div className="gym-controls">
         <div aria-live="polite" aria-atomic="true">
-          <span>0{current + 1} / 0{slides.length}</span> {slides[current].title}
+          <span>
+            0{current + 1} / 0{slides.length}
+          </span>{" "}
+          {slides[current].title}
         </div>
         {[-1, 1].map((direction) => (
           <button
             type="button"
             key={direction}
-            aria-label={direction === 1 ? "Następne zdjęcie" : "Poprzednie zdjęcie"}
+            aria-label={
+              direction === 1 ? "Następne zdjęcie" : "Poprzednie zdjęcie"
+            }
             onClick={() => move(direction)}
           >
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d={direction === 1 ? "M3 12h18m-7-7 7 7-7 7" : "M21 12H3m7-7-7 7 7 7"} />
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="21"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path
+                d={
+                  direction === 1
+                    ? "M3 12h18m-7-7 7 7-7 7"
+                    : "M21 12H3m7-7-7 7 7 7"
+                }
+              />
             </svg>
           </button>
         ))}

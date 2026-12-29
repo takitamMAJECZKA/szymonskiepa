@@ -6,7 +6,6 @@ export function mount(
   hero: boolean,
   build: (group: T.Group, manager: T.LoadingManager) => void,
 ) {
-  const foreground = hero && !!host.closest(".foreground");
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
   renderer.toneMapping = T.ACESFilmicToneMapping;
@@ -131,7 +130,7 @@ export function mount(
       : T.MathUtils.clamp(-rect.top / rect.height, 0, 1);
     if (hero) {
       const turn = T.MathUtils.smoothstep(progress, 0, 0.76);
-      group.rotation.set(0.32 - 1.29 * turn, 0, (foreground ? -1.42 : -1.24) - 1.16 * progress, "ZXY");
+      group.rotation.set(0.32 - 1.29 * turn, 0, -1.42 - 1.16 * progress, "ZXY");
       group.scale.setScalar(1 - 0.105 * Math.sin(Math.PI * turn));
       host.style.transform =
         "translateY(" +

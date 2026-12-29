@@ -23,9 +23,21 @@ export const photos = {
   },
   portrait: { src: "", alt: "Portret Szymona na siłowni" },
   gym: [
-    { src: "/strefa-mocy-cardio.png", title: "Strefa cardio", alt: "Rząd bieżni i orbitreków w Strefie Mocy w Żaganiu" },
-    { src: "/strefa-mocy.png", title: "Sala treningowa", alt: "Maszyny do treningu siłowego i ławki w Strefie Mocy" },
-    { src: "/strefa-mocy-wejscie.png", title: "Wejście do klubu", alt: "Podświetlony szyld Strefy Mocy nad wejściem do klubu wieczorem" },
+    {
+      src: "/strefa-mocy-cardio.png",
+      title: "Strefa cardio",
+      alt: "Rząd bieżni i orbitreków w Strefie Mocy w Żaganiu",
+    },
+    {
+      src: "/strefa-mocy.png",
+      title: "Sala treningowa",
+      alt: "Maszyny do treningu siłowego i ławki w Strefie Mocy",
+    },
+    {
+      src: "/strefa-mocy-wejscie.png",
+      title: "Wejście do klubu",
+      alt: "Podświetlony szyld Strefy Mocy nad wejściem do klubu wieczorem",
+    },
   ],
 };
 

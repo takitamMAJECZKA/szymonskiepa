@@ -571,7 +571,7 @@ h3 {
   align-items: center;
   gap: 8px;
   margin-top: 16px;
-  font-size: clamp(13px,1.15vw,19px);
+  font-size: clamp(13px, 1.15vw, 19px);
   font-weight: 650;
 }
 .gym-controls div {
@@ -595,9 +595,9 @@ h3 {
   color: var(--ink);
 }
 @media (prefers-reduced-motion: no-preference) {
- .gym-strip {
-   scroll-behavior: smooth;
- }
+  .gym-strip {
+    scroll-behavior: smooth;
+  }
 }
 
 .contact-heading {
@@ -1305,7 +1305,7 @@ mark {
   left: 50%;
   top: 62%;
   translate: -50% -50%;
-  width: min(51vw, 82svh);
+  width: var(--model);
   aspect-ratio: 1;
   pointer-events: none;
 }
@@ -1356,17 +1356,10 @@ header .outline b {
   color: var(--gold);
 }
 .portrait-print {
-  left: 5.7%;
-  top: calc(max(94px, 13%) + 13.4vw);
-  width: clamp(10.5vw, calc(46svh - 14vw), 14.5vw);
   rotate: -8deg;
 }
 .gym-print {
   rotate: 7deg;
-
-  right: 5.5%;
-  bottom: 9%;
-  width: 17vw;
 }
 .cover-print {
   position: absolute;
@@ -1413,16 +1406,10 @@ header .outline b {
 .portrait-print .curl {
   position: absolute;
   width: 50%;
-  right: -52%;
-  top: 27%;
-  rotate: 12deg;
 }
 .gym-print .curl {
   width: 43%;
   position: absolute;
-  top: -34%;
-  left: -21%;
-  rotate: 21deg;
 }
 .scroll-link {
   position: absolute;
@@ -1487,14 +1474,79 @@ header > :focus-visible,
     background: var(--ink);
   }
 }
+.hero .print-placeholder {
+  font-size: 0;
+}
+.hero .art {
+  z-index: 1;
+}
+.hero .intro,
+.hero .scroll-link,
+.hero .cover-print:focus-visible {
+  z-index: 2;
+}
+@media (min-width: 761px) {
+  .hero {
+    --model: min(53vw, 82svh);
+  }
+  .hero .portrait-print {
+    left: calc(50% - 0.36 * var(--model) - min(14vw, 20svh));
+    width: min(14vw, 20svh);
+    top: max(calc(max(94px, 13%) + 13.6vw), calc(62% - 0.235 * var(--model)));
+  }
+  .hero .gym-print {
+    right: calc(50% - 0.34 * var(--model) - min(17vw, 24svh));
+    width: min(17vw, 24svh);
+    top: calc(62% - 0.045 * var(--model));
+  }
+  .hero .portrait-print .curl {
+    top: 9%;
+    right: 108%;
+    scale: -1 1;
+  }
+  .hero .gym-print .curl {
+    top: -38%;
+    left: 55%;
+    scale: -1 1;
+    rotate: -5deg;
+  }
+}
+@media (max-width: 760px) {
+  .hero .portrait-print {
+    left: calc(50% - min(23vw, 10.5svh, 110px));
+    top: max(
+      37%,
+      calc(55% - 32vw - 20px),
+      calc(max(86px, 11%) + min(45vw, 24svh, 274px) + 10px)
+    );
+  }
+  .hero .portrait-print .curl {
+    top: 10%;
+    right: 107%;
+    scale: -1 1;
+  }
+  .hero .gym-print {
+    right: max(6%, calc(50% - 24svh));
+    top: min(calc(55% + min(9vw, 4svh)), calc(100% - 142px - min(30vw, 14svh)));
+  }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .hero h1 {
+    --name-size: 10.7svh;
+  }
+  .hero .portrait-print {
+    top: calc(max(86px, 11%) + min(45vw, 21.6svh) + 12px);
+    width: clamp(72px, 13.5svh, 98px);
+  }
+  .hero .portrait-print .curl {
+    top: 0;
+  }
+}
+
 @media (min-width: 761px) and (max-width: 980px) {
   header {
     font-size: 13px;
     width: 94vw;
-  }
-  .art {
-    width: 59vw;
-    top: 56%;
   }
   .hero {
     height: clamp(690px, 84svh, 840px);
@@ -1505,25 +1557,13 @@ header > :focus-visible,
   .intro {
     bottom: 6%;
   }
-  .portrait-print {
-    top: 38%;
-    width: 16vw;
-  }
-  .portrait-print .curl {
-    top: 0;
-    rotate: -20deg;
-  }
-  .gym-print {
-    bottom: 8%;
-    width: 19vw;
-  }
 }
 @media (max-width: 760px) {
   .hero {
     height: clamp(548px, calc(100svh - 2 * var(--edge)), 1040px);
   }
   .hero h1 {
-    font-size: min(22.8vw, 11.9svh, 137px);
+    font-size: min(22.8vw, var(--name-size, 11.9svh), 137px);
     top: max(86px, 11%);
     line-height: 0.96;
     white-space: normal;
@@ -1563,20 +1603,8 @@ header > :focus-visible,
   .print-placeholder {
     font-size: clamp(9px, 2.5vw, 12px);
   }
-  .portrait-print {
-    left: 6%;
-    top: max(37%, calc(max(86px, 11%) + min(45vw, 24svh, 274px) + 15px));
-    bottom: auto;
-  }
   .portrait-print .curl {
     width: 52%;
-    right: -54%;
-    top: 12%;
-    rotate: 3deg;
-  }
-  .gym-print {
-    right: 6%;
-    bottom: max(22%, 142px);
   }
   .gym-print .curl {
     width: 54%;
@@ -1752,65 +1780,5 @@ header > :focus-visible,
   }
   .end {
     font-size: 13px;
-  }
-}
-
-/* Preview with the dumbbell between the prints and the viewer. */
-.foreground .print-placeholder {
-  font-size: 0;
-}
-.foreground .art {
-  z-index: 1;
-}
-.foreground .intro, .foreground .scroll-link, .foreground .cover-print:focus-visible {
-  z-index: 2;
-}
-@media (min-width: 761px) {
-  .foreground {
-    --model: min(53vw, 82svh);
-  }
-  .foreground .art {
-    top: 62%;
-    width: var(--model);
-  }
-  .foreground .portrait-print {
-    left: calc(50% - .36 * var(--model) - min(14vw, 20svh));
-    width: min(14vw,20svh);
-    top: max(calc(max(94px,13%) + 13.6vw),calc(62% - .235 * var(--model)));
-  }
-  .foreground .gym-print {
-    right: calc(50% - .34 * var(--model) - min(17vw,24svh));
-    width: min(17vw,24svh);
-    bottom: auto;
-    top: calc(62% - .045 * var(--model));
-  }
-  .foreground .portrait-print .curl {
-    top: 9%;
-    right: 108%;
-    scale: -1 1;
-    rotate: 0deg;
-  }
-  .foreground .gym-print .curl {
-    top: -38%;
-    left: 55%;
-    scale: -1 1;
-    rotate: -5deg;
-  }
-}
-@media (max-width:760px) {
-  .foreground .portrait-print {
-    left: calc(50% - min(20vw, 10.5svh, 110px));
-    top: max(36%, calc(max(86px, 11%) + min(45vw, 24svh, 274px) + 10px));
-  }
-  .foreground .portrait-print .curl {
-    top: 10%;
-    right: 107%;
-    scale: -1 1;
-    rotate: 0deg;
-  }
-  .foreground .gym-print {
-    right: max(6%,calc(50% - 24svh));
-    bottom: auto;
-    top: min(calc(55% + min(9vw, 4svh)),calc(100% - 142px - min(30vw, 14svh)));
   }
 }

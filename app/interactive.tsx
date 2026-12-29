@@ -49,7 +49,13 @@ export function Header() {
         aria-label="Szymon Skiepa – początek"
         className="logo"
       >
-        <svg viewBox="0 0 86 38" fill="currentColor">
+        <svg
+          aria-hidden="true"
+          width="86"
+          height="38"
+          viewBox="0 0 86 38"
+          fill="currentColor"
+        >
           {[0, 38].map((x) => (
             <path
               key={x}

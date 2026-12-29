@@ -23,11 +23,25 @@ export function Training() {
   const [active, setActive] = useState(0);
   const track = useRef<HTMLElement>(null);
 
+  function selectCue(index: number) {
+    setActive(index);
+    const section = track.current!;
+    const panel = section.firstElementChild as HTMLElement;
+    const distance = section.offsetHeight - panel.offsetHeight;
+    if (distance <= 0 || getComputedStyle(panel).position !== "sticky") return;
+
+    // Move within the pinned range so the next scroll continues from this cue.
+    const inset = parseFloat(getComputedStyle(panel).top);
+    const start = window.scrollY + section.getBoundingClientRect().top - inset;
+    const target = start + (distance * index) / (cues.length - 1);
+    window.scrollTo({ top: target, behavior: "instant" });
+  }
+
   useEffect(() => {
     const section = track.current!;
     const panel = section.firstElementChild as HTMLElement;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let previous = -1;
+
     let frame = 0;
 
     function sync() {
@@ -41,19 +55,12 @@ export function Training() {
         0,
         Math.min(cues.length - 1, Math.floor(progress * cues.length)),
       );
-      // Keep manual selections until scrolling crosses a stage boundary.
-      if (previous !== index) {
-        previous = index;
-        setActive(index);
-      }
+      setActive(index);
     }
     function schedule() {
       if (!frame) frame = requestAnimationFrame(sync);
     }
-    const resize = new ResizeObserver(() => {
-      section.style.setProperty("--panel-height", panel.offsetHeight + "px");
-      schedule();
-    });
+    const resize = new ResizeObserver(schedule);
     resize.observe(panel);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
@@ -102,7 +109,7 @@ export function Training() {
                 key={name}
                 aria-pressed={active === index}
                 aria-controls="cue"
-                onClick={() => setActive(index)}
+                onClick={() => selectCue(index)}
               >
                 {name}
               </button>

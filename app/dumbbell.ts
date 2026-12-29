@@ -130,7 +130,11 @@ function gripMaterial() {
   });
 }
 
-export function buildDumbbell(group: THREE.Group): void {
+export function buildDumbbell(
+  group: THREE.Group,
+  _manager: THREE.LoadingManager,
+  compact: boolean,
+): void {
   const rubber = rubberMaterial();
   // Fine circumferential machining lines follow the lathed profile, including the washer.
   const brushed = new Uint8Array(256 * 256 * 4);
@@ -252,6 +256,7 @@ export function buildDumbbell(group: THREE.Group): void {
   // The grip runs through the collars on both ends.
   const collarOffset = 0.034;
   handle.scale.set(0.95, 1 + collarOffset / 0.9, 0.95);
+  const plateSegments = compact ? 80 : 144;
   for (const side of [-1, 1]) {
     const end = new THREE.Group();
     if (side < 0) end.rotation.z = Math.PI;
@@ -312,7 +317,7 @@ export function buildDumbbell(group: THREE.Group): void {
           ...shoulder(1, index === 2, 0.28).reverse(),
         ],
         rubber,
-        144,
+        plateSegments,
         index * 1.37 + side * 0.83,
       );
       plate.position.y = 1.12 + index * 0.32;

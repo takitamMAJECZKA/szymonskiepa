@@ -4,10 +4,14 @@ import { HDRLoader } from "three/examples/jsm/loaders/HDRLoader.js";
 export function mount(
   host: HTMLElement,
   hero: boolean,
-  build: (group: T.Group, manager: T.LoadingManager) => void,
+  build: (group: T.Group, manager: T.LoadingManager, compact: boolean) => void,
 ) {
+  const compact =
+    hero && matchMedia("(max-width: 760px), (pointer: coarse)").matches;
   const renderer = new T.WebGLRenderer({ alpha: true, antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+  renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, compact ? 1.4 : 1.75),
+  );
   renderer.toneMapping = T.ACESFilmicToneMapping;
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(hero ? 15.7 : 24, 1, 0.1, 30);
@@ -27,7 +31,7 @@ export function mount(
   });
 
   const group = new T.Group();
-  build(group, manager);
+  build(group, manager, compact);
   scene.add(group);
   const key = new T.DirectionalLight(0xfffaf3, hero ? 2.55 : 3.2);
   const fill = new T.DirectionalLight(0xe4edff, hero ? 0.51 : 0.72);
@@ -37,7 +41,8 @@ export function mount(
   const strip = new T.DirectionalLight(0xe4eeff, 2.8);
   strip.position.set(-2, 3, -3);
   scene.add(key, fill, rim, strip);
-  renderer.shadowMap.enabled = true;
+  // The plate material already includes contact shading on small screens.
+  renderer.shadowMap.enabled = !compact;
   renderer.shadowMap.type = T.PCFShadowMap;
   key.castShadow = true;
   key.shadow.mapSize.setScalar(innerWidth <= 760 ? 512 : 768);
@@ -64,6 +69,7 @@ export function mount(
   const section = host.closest("section")!;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
+  let lastProgress = -1;
   // Preload offscreen, but reveal only once the model has room to grow.
   let visible = false;
   let revealed = false;
@@ -119,16 +125,15 @@ export function mount(
     if (!loaded) return;
     const rect = section.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > innerHeight) return;
-    if (!hero) {
-      const modelBounds = host.getBoundingClientRect();
-      if (modelBounds.bottom < 0 || modelBounds.top > innerHeight) return;
-    }
+    const modelBounds = host.getBoundingClientRect();
+    if (modelBounds.bottom < 0 || modelBounds.top > innerHeight) return;
 
     const mobile = innerWidth <= 760;
     const progress = reduced.matches
       ? 0
       : T.MathUtils.clamp(-rect.top / rect.height, 0, 1);
     if (hero) {
+      if (revealed && progress === lastProgress) return;
       const turn = T.MathUtils.smoothstep(progress, 0, 0.76);
       group.rotation.set(0.32 - 1.29 * turn, 0, -1.42 - 1.16 * progress, "ZXY");
       group.scale.setScalar(1 - 0.105 * Math.sin(Math.PI * turn));
@@ -160,6 +165,7 @@ export function mount(
     }
     needsRefresh = false;
     renderer.render(scene, camera);
+    lastProgress = progress;
     if (!revealed) {
       fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
       gl.flush();
@@ -180,6 +186,7 @@ export function mount(
     waitFrame = 0;
     if (fence) gl.deleteSync(fence);
     fence = null;
+    lastProgress = -1;
     renderer.setSize(width, height, false);
     schedule();
   }

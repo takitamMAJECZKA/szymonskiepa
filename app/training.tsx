@@ -1,4 +1,5 @@
 "use client";
+import { ArrowIcon } from "./arrow-icon";
 
 import Image from "next/image";
 import { type CSSProperties, useEffect, useRef, useState } from "react";
@@ -91,7 +92,6 @@ export function Training() {
           />
         </div>
         <div className="coaching">
-          <div className="label tag">Trening personalny</div>
           <h2 id="session-title">
             <span className="line">
               <em>Na sali,</em>
@@ -123,7 +123,7 @@ export function Training() {
             ))}
           </div>
           <a className="link" href="#kontakt">
-            Zapytaj o pierwszy trening ↗
+            Zapytaj o pierwszy trening <ArrowIcon />
           </a>
         </div>
       </div>

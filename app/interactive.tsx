@@ -1,4 +1,5 @@
 "use client";
+import { ArrowIcon } from "./arrow-icon";
 import { useEffect, useRef, useState } from "react";
 import { usePageMotion } from "./motion";
 
@@ -74,7 +75,7 @@ export function Header() {
           <a key={id} href={"#" + id} onClick={() => setOpen(false)}>
             <span aria-hidden="true">0{index + 1}</span>
             {name}
-            <b aria-hidden="true">↗</b>
+            <ArrowIcon />
           </a>
         ))}
         <div className="menu-signature label">
@@ -82,7 +83,7 @@ export function Header() {
         </div>
       </nav>
       <a className="outline" href="#kontakt" onClick={() => setOpen(false)}>
-        Kontakt <b aria-hidden="true">↗</b>
+        Kontakt <ArrowIcon />
       </a>
       <button
         ref={trigger}
@@ -152,7 +153,7 @@ export function ContactForm() {
           : "Wersja pokazowa. Możesz skopiować wiadomość. Wysyłka będzie dostępna po dodaniu adresu trenera."}
       </p>
       <button className="button">
-        {contact.email ? "Otwórz w poczcie" : "Kopiuj wiadomość"} <b>↗</b>
+        {contact.email ? "Otwórz w poczcie" : "Kopiuj wiadomość"} <ArrowIcon />
       </button>
       <output>{status}</output>
     </form>

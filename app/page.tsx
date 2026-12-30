@@ -1,3 +1,4 @@
+import { ArrowIcon } from "./arrow-icon";
 import Image from "next/image";
 import { contact, navigation, photos, steps } from "./content";
 import { Header, ContactForm } from "./interactive";
@@ -140,7 +141,7 @@ export default function Home() {
               </strong>
             </p>
             <a className="button" href="#kontakt">
-              Napisz do mnie <b aria-hidden="true">↗</b>
+              Napisz do mnie <ArrowIcon />
             </a>
           </div>
           <CoverPrint portrait />
@@ -163,7 +164,6 @@ export default function Home() {
         <section className="pair pad" id="o-mnie">
           <Photo photo={photos.portrait} />
           <div>
-            <div className="label tag">O mnie</div>
             <h2>
               <span className="line">
                 <em>Zaczynamy</em>
@@ -184,14 +184,13 @@ export default function Home() {
               razem, krok po kroku.
             </p>
             <a className="link" href="#trening">
-              Jak wygląda trening? ↘
+              Jak wygląda trening? <ArrowIcon direction="down-right" />
             </a>
             <Socials />
           </div>
         </section>
         <Training />
         <section className="pad results" id="metamorfozy">
-          <div className="label tag">Przemiany</div>
           <h2>
             Postępy <mark>podopiecznych.</mark>
           </h2>
@@ -202,7 +201,6 @@ export default function Home() {
         </section>
         <section className="pad process" id="wspolpraca">
           <div className="sticky">
-            <div className="label tag">Współpraca</div>
             <h2>
               <span className="line">
                 <em>Twój plan,</em>
@@ -227,7 +225,6 @@ export default function Home() {
         </section>
         <section className="pad pair gym" id="miejsce">
           <div>
-            <div className="label tag">Gdzie ćwiczymy?</div>
             <h2>
               Strefa <mark>Mocy.</mark>
             </h2>
@@ -236,13 +233,12 @@ export default function Home() {
               zaczniemy od poznania sali i ustawienia sprzętu pod Ciebie.
             </p>
             <a className="link" href={contact.map}>
-              Zobacz na mapie ↗
+              Zobacz na mapie <ArrowIcon />
             </a>
           </div>
           <GymGallery />
         </section>
         <section className="pad contact" id="kontakt">
-          <div className="label tag">Kontakt</div>
           <div className="contact-heading">
             <h2>
               <span className="line">
@@ -276,17 +272,21 @@ export default function Home() {
               {[
                 ["Telefon", contact.phone, "tel:" + contact.phone],
                 ["E-mail", contact.email, "mailto:" + contact.email],
-                [
-                  "Instagram",
-                  contact.instagram && "Profil ↗",
-                  contact.instagram,
-                ],
-                ["Strefa Mocy", "Żagań ↗", contact.map],
+                ["Instagram", contact.instagram && "Profil", contact.instagram],
+                ["Strefa Mocy", "Żagań", contact.map],
               ].map(([label, value, href]) => (
                 <div className="row" key={label}>
                   {label}
                   {value ? (
-                    <a href={href}>{value}</a>
+                    <a href={href}>
+                      {value}
+                      {href.startsWith("https:") && (
+                        <>
+                          {" "}
+                          <ArrowIcon />
+                        </>
+                      )}
+                    </a>
                   ) : (
                     <em>Do uzupełnienia</em>
                   )}
@@ -302,7 +302,9 @@ export default function Home() {
           <div className="signature">
             <a href="#start">Szymon Skiepa</a>
             <div>Trener personalny w Żaganiu</div>
-            <a href={contact.map}>Strefa Mocy ↗</a>
+            <a href={contact.map}>
+              Strefa Mocy <ArrowIcon />
+            </a>
           </div>
           <div role="navigation" aria-label="Nawigacja w stopce">
             <div className="label">Na stronie</div>
@@ -322,7 +324,7 @@ export default function Home() {
         <div className="end">
           © 2026 Szymon Skiepa
           <a href="#start">
-            Na górę <span aria-hidden="true">↑</span>
+            Na górę <ArrowIcon direction="up" />
           </a>
         </div>
       </footer>

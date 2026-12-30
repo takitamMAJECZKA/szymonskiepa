@@ -57,7 +57,7 @@ export function usePageMotion() {
     );
     document
       .querySelectorAll(
-        ".tag, h2, .photo, .platform, .cues, .cue, .stories article, .process li, .pair p, .compare-tip, .pad .link, .coaching .link, .contact .row, form",
+        "h2, .photo, .platform, .cues, .cue, .stories article, .process li, .pair p, .compare-tip, .pad .link, .coaching .link, .contact .row, form",
       )
       .forEach((element) => {
         if (!element.closest(".hero, form p")) {
